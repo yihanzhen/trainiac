@@ -2,9 +2,10 @@
 name: presubmit
 description: >-
   Run pre-submission verification checks for the Trainiac repository (proto
-  codegen, unit tests, typecheck/build, and lint). Use this skill whenever
-  verifying changes before committing, opening a pull request, or when the user
-  asks to run presubmit or pre-submission checks.
+  codegen, unit tests, typecheck/build, lint, and human-reviewed visual
+  verification on /playground). Use this skill whenever verifying changes
+  before committing, opening a pull request, or when the user asks to run
+  presubmit or pre-submission checks.
 ---
 
 # Presubmit Verification
@@ -43,8 +44,19 @@ Both TypeScript compilation (`tsc -b`) and the Vite production bundle (`vite bui
 npm run lint
 ```
 
-Fix any lint errors introduced by the change. *(If lint is currently broken on `main` for unrelated files, note that clearly in the verification summary until fixed.)*
+All lint checks must pass with zero errors.
+
+## 5. Visual Verification on `/playground` (Requires Human Review)
+
+`src/App.tsx` serves the visual test fixtures under `impl/playground/` at `/playground`. Run this step whenever changes affect rendering, geometry/math, SVG/CSS styling, UI components, `view.proto`/`model.proto`, or `impl/` fixtures (or when explicitly requested):
+
+1. **Start the dev server** (`npm run dev`, running as a background daemon) if it is not already running, and note its local URL (typically `http://localhost:5173/playground`).
+2. **Open `/playground` in the browser subagent** to verify that the page renders cleanly and capture a screenshot of all playground cards.
+3. **Save the captured screenshot to `impl/playground/screenshot.png`** so it is committed with the PR (enabling GitHub's built-in visual image diff) and embedded directly at PR creation time.
+4. **Prompt the human author to inspect `/playground`:**
+   - Share the live local URL (`http://localhost:5173/playground`) and a link to `impl/playground/screenshot.png`.
+   - **Pause and wait for the author's visual sign-off** before committing and opening the PR (do not skip human approval for visual changes).
 
 ## Reporting Results
 
-Summarize each check executed and its outcome (pass/fail/skipped with reason) so it can be included directly in a PR description or review summary.
+Summarize each check executed and its outcome (pass/fail/skipped with reason, plus human visual sign-off status when applicable) so it can be included directly in a PR description or review summary.
