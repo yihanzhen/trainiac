@@ -3,12 +3,13 @@
     "canvas_settings": {
       "unit_length": 40,
       "width": 5,
-      "height": 5,
-      "grid_class_name": "default-grid"
+      "height": 5
     },
     "station_settings": {
       "concourse_track_radius": 0.5,
-      "concourse_track_stroke_width": 0.15
+      "concourse_style": {
+        "stroke_width": 0.15
+      }
     }
   },
   "stations": [

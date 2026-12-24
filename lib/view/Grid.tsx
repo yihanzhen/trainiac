@@ -61,6 +61,14 @@ export class Grid extends Component<GridProps> {
       },
     );
 
+    const gridStyle = cs.gridStyle!;
+    const stroke = gridStyle.stroke || undefined;
+    const fill = gridStyle.fill || undefined;
+    const strokeWidth = gridStyle.strokeWidth
+      ? transformer.tss(gridStyle.strokeWidth)
+      : undefined;
+    const opacity = gridStyle.opacity;
+
     return (
       <>
         {xsInh.map((xInh, _i, _a) => {
@@ -71,7 +79,11 @@ export class Grid extends Component<GridProps> {
               y1={topLeftScr.y}
               x2={xScr}
               y2={bottomRightScr.y}
-              className={this.props.canvasSettings.gridClassName}
+              stroke={stroke}
+              fill={fill}
+              strokeWidth={strokeWidth}
+              strokeDasharray="1 4"
+              opacity={opacity}
             ></line>
           );
         })}
@@ -83,7 +95,11 @@ export class Grid extends Component<GridProps> {
               x1={topLeftScr.x}
               y2={yScr}
               x2={bottomRightScr.x}
-              className={this.props.canvasSettings.gridClassName}
+              stroke={stroke}
+              fill={fill}
+              strokeWidth={strokeWidth}
+              strokeDasharray="1 4"
+              opacity={opacity}
             ></line>
           );
         })}

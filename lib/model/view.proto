@@ -2,6 +2,22 @@ syntax = "proto3";
 
 package trainiac.view;
 
+// SVG presentation style for diagram elements.
+// All dimensional values are in model/grid coordinates.
+message Style {
+  // SVG stroke color (e.g., "black", "grey", "#E41F26", "none").
+  string stroke = 1;
+
+  // Stroke width in model/grid units.
+  float stroke_width = 2;
+
+  // SVG fill color (e.g., "none", "white").
+  string fill = 3;
+
+  // Optional opacity in [0, 1].
+  optional float opacity = 4;
+}
+
 message Settings {
   // Settings for the canvas.
   CanvasSettings canvas_settings = 1;
@@ -31,7 +47,7 @@ message CanvasSettings {
   // If true, do not show grids.
   bool disable_grid = 6;
 
-  // Grid X offset, must be bewteen 0 and 1. The default
+  // Grid X offset, must be between 0 and 1. The default
   // value is 0.5.
   float grid_x_offset = 7;
 
@@ -39,9 +55,8 @@ message CanvasSettings {
   // value is 0.5.
   float grid_y_offset = 8;
 
-  // The class name of the grid component for CSS purposes.
-  // The default value is "default-grid".
-  string grid_class_name = 9;
+  // SVG style for the background grid lines.
+  Style grid_style = 9;
 }
 
 message StationSettings {
@@ -51,27 +66,21 @@ message StationSettings {
 
   float concourse_track_connector_length = 2;
 
-  // Do not use css for this; we need to convert between coordinate systems.
-  float concourse_track_stroke_width = 3;
+  // SVG style for concourse outlines.
+  Style concourse_style = 3;
 
-  // default: default-concourse.
-  string concourse_class_name = 4;
+  // SVG style for interlocking outlines.
+  Style interlocking_style = 4;
 
   float interlocking_track_radius = 5;
 
   float interlocking_track_connector_length = 6;
 
-  // Do not use css for this; we need to convert between coordinate systems.
-  float interlocking_track_stroke_width = 7;
-
-  // default: default-interlocking.
-  string interlocking_class_name = 8;
+  // SVG style for intra-station track lines.
+  Style station_line_style = 7;
 
   // default: 2.
-  float station_line_curve_radius = 9;
-
-  // default: 0.5
-  float station_line_stroke_width = 10;
+  float station_line_curve_radius = 8;
 }
 
 // Configuration of a transit diagram.
@@ -96,10 +105,6 @@ enum Direction {
 message Station {
   // Name of the station.
   string name = 1;
-
-  // The class name of the grid component for CSS purposes.
-  // The default value is "default-station".
-  string class_name = 2;
 
   message Node {
     // X coordinate of the reference track in the node.

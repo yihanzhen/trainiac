@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import * as viewpb from "../model/gen/view_pb.ts";
 import * as Coordinate from "./Coordinate.ts";
 import * as Direction from "./Direction.ts";
 import * as Err from "./MathError.ts";
@@ -25,8 +26,7 @@ export type Path = {
 export function render(
   tr: Coordinate.Transformer,
   path: Path,
-  className: string,
-  strokeWidth: number,
+  style: viewpb.Style,
 ): React.ReactNode {
   let pathCmd: string = `M ${tr.tsx(path.origin.x)} ${tr.tsy(path.origin.y)}`;
   for (const next of path.nexts) {
@@ -39,8 +39,10 @@ export function render(
   return (
     <path
       d={pathCmd}
-      className={className}
-      strokeWidth={tr.tss(strokeWidth)}
+      stroke={style.stroke || undefined}
+      fill={style.fill || undefined}
+      strokeWidth={style.strokeWidth ? tr.tss(style.strokeWidth) : undefined}
+      opacity={style.opacity}
     ></path>
   );
 }

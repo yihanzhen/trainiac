@@ -4,14 +4,17 @@
       "unit_length": 8,
       "width": 40,
       "height": 40,
-      "grid_class_name": "default-grid",
       "disable_grid": true
     },
     "station_settings": {
       "concourse_track_radius": 0.5,
-      "concourse_track_stroke_width": 0.15,
+      "concourse_style": {
+        "stroke_width": 0.15
+      },
       "station_line_curve_radius": 1.5,
-      "station_line_stroke_width": 0.2
+      "station_line_style": {
+        "stroke_width": 0.2
+      }
     }
   },
   "stations": [
