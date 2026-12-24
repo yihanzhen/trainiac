@@ -1,14 +1,1 @@
-.default-grid {
-  stroke: grey;
-  stroke-dasharray: 1 4;
-}
-
-.default-station {
-  stroke: black;
-  fill: none;
-}
-
-.default-station-line {
-  stroke: black;
-  fill: none;
-}
+/* Application chrome styles only. Diagram styling is rendered via native SVG attributes from view.proto. */

@@ -10,7 +10,50 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file view.proto.
  */
 export const file_view: GenFile = /*@__PURE__*/
-  fileDesc("Cgp2aWV3LnByb3RvEg10cmFpbmlhYy52aWV3InwKCFNldHRpbmdzEjYKD2NhbnZhc19zZXR0aW5ncxgBIAEoCzIdLnRyYWluaWFjLnZpZXcuQ2FudmFzU2V0dGluZ3MSOAoQc3RhdGlvbl9zZXR0aW5ncxgCIAEoCzIeLnRyYWluaWFjLnZpZXcuU3RhdGlvblNldHRpbmdzIsUBCg5DYW52YXNTZXR0aW5ncxITCgt1bml0X2xlbmd0aBgBIAEoBRINCgV3aWR0aBgCIAEoBRIOCgZoZWlnaHQYAyABKAUSEAoIeF9vZmZzZXQYBCABKAISEAoIeV9vZmZzZXQYBSABKAISFAoMZGlzYWJsZV9ncmlkGAYgASgIEhUKDWdyaWRfeF9vZmZzZXQYByABKAISFQoNZ3JpZF95X29mZnNldBgIIAEoAhIXCg9ncmlkX2NsYXNzX25hbWUYCSABKAki/wIKD1N0YXRpb25TZXR0aW5ncxIeChZjb25jb3Vyc2VfdHJhY2tfcmFkaXVzGAEgASgCEigKIGNvbmNvdXJzZV90cmFja19jb25uZWN0b3JfbGVuZ3RoGAIgASgCEiQKHGNvbmNvdXJzZV90cmFja19zdHJva2Vfd2lkdGgYAyABKAISHAoUY29uY291cnNlX2NsYXNzX25hbWUYBCABKAkSIQoZaW50ZXJsb2NraW5nX3RyYWNrX3JhZGl1cxgFIAEoAhIrCiNpbnRlcmxvY2tpbmdfdHJhY2tfY29ubmVjdG9yX2xlbmd0aBgGIAEoAhInCh9pbnRlcmxvY2tpbmdfdHJhY2tfc3Ryb2tlX3dpZHRoGAcgASgCEh8KF2ludGVybG9ja2luZ19jbGFzc19uYW1lGAggASgJEiEKGXN0YXRpb25fbGluZV9jdXJ2ZV9yYWRpdXMYCSABKAISIQoZc3RhdGlvbl9saW5lX3N0cm9rZV93aWR0aBgKIAEoAiJbCgRWaWV3EikKCHNldHRpbmdzGAEgASgLMhcudHJhaW5pYWMudmlldy5TZXR0aW5ncxIoCghzdGF0aW9ucxgCIAMoCzIWLnRyYWluaWFjLnZpZXcuU3RhdGlvbiK7AQoHU3RhdGlvbhIMCgRuYW1lGAEgASgJEhIKCmNsYXNzX25hbWUYAiABKAkSKgoFbm9kZXMYAyADKAsyGy50cmFpbmlhYy52aWV3LlN0YXRpb24uTm9kZRpiCgROb2RlEgkKAXgYASABKAISCQoBeRgCIAEoAhIrCglkaXJlY3Rpb24YAyABKA4yGC50cmFpbmlhYy52aWV3LkRpcmVjdGlvbhIXCg9yZWZlcmVuY2VfdHJhY2sYBCABKAUqjAEKCURpcmVjdGlvbhIZChVESVJFQ1RJT05fVU5TUEVDSUZJRUQQABINCglTT1VUSEVBU1QQARIJCgVTT1VUSBACEg0KCVNPVVRIV0VTVBADEggKBFdFU1QQBBINCglOT1JUSFdFU1QQBRIJCgVOT1JUSBAGEg0KCU5PUlRIRUFTVBAHEggKBEVBU1QQCGIGcHJvdG8z");
+  fileDesc("Cgp2aWV3LnByb3RvEg10cmFpbmlhYy52aWV3Il0KBVN0eWxlEg4KBnN0cm9rZRgBIAEoCRIUCgxzdHJva2Vfd2lkdGgYAiABKAISDAoEZmlsbBgDIAEoCRIUCgdvcGFjaXR5GAQgASgCSACIAQFCCgoIX29wYWNpdHkifAoIU2V0dGluZ3MSNgoPY2FudmFzX3NldHRpbmdzGAEgASgLMh0udHJhaW5pYWMudmlldy5DYW52YXNTZXR0aW5ncxI4ChBzdGF0aW9uX3NldHRpbmdzGAIgASgLMh4udHJhaW5pYWMudmlldy5TdGF0aW9uU2V0dGluZ3Mi1gEKDkNhbnZhc1NldHRpbmdzEhMKC3VuaXRfbGVuZ3RoGAEgASgFEg0KBXdpZHRoGAIgASgFEg4KBmhlaWdodBgDIAEoBRIQCgh4X29mZnNldBgEIAEoAhIQCgh5X29mZnNldBgFIAEoAhIUCgxkaXNhYmxlX2dyaWQYBiABKAgSFQoNZ3JpZF94X29mZnNldBgHIAEoAhIVCg1ncmlkX3lfb2Zmc2V0GAggASgCEigKCmdyaWRfc3R5bGUYCSABKAsyFC50cmFpbmlhYy52aWV3LlN0eWxlIuECCg9TdGF0aW9uU2V0dGluZ3MSHgoWY29uY291cnNlX3RyYWNrX3JhZGl1cxgBIAEoAhIoCiBjb25jb3Vyc2VfdHJhY2tfY29ubmVjdG9yX2xlbmd0aBgCIAEoAhItCg9jb25jb3Vyc2Vfc3R5bGUYAyABKAsyFC50cmFpbmlhYy52aWV3LlN0eWxlEjAKEmludGVybG9ja2luZ19zdHlsZRgEIAEoCzIULnRyYWluaWFjLnZpZXcuU3R5bGUSIQoZaW50ZXJsb2NraW5nX3RyYWNrX3JhZGl1cxgFIAEoAhIrCiNpbnRlcmxvY2tpbmdfdHJhY2tfY29ubmVjdG9yX2xlbmd0aBgGIAEoAhIwChJzdGF0aW9uX2xpbmVfc3R5bGUYByABKAsyFC50cmFpbmlhYy52aWV3LlN0eWxlEiEKGXN0YXRpb25fbGluZV9jdXJ2ZV9yYWRpdXMYCCABKAIiWwoEVmlldxIpCghzZXR0aW5ncxgBIAEoCzIXLnRyYWluaWFjLnZpZXcuU2V0dGluZ3MSKAoIc3RhdGlvbnMYAiADKAsyFi50cmFpbmlhYy52aWV3LlN0YXRpb24ipwEKB1N0YXRpb24SDAoEbmFtZRgBIAEoCRIqCgVub2RlcxgDIAMoCzIbLnRyYWluaWFjLnZpZXcuU3RhdGlvbi5Ob2RlGmIKBE5vZGUSCQoBeBgBIAEoAhIJCgF5GAIgASgCEisKCWRpcmVjdGlvbhgDIAEoDjIYLnRyYWluaWFjLnZpZXcuRGlyZWN0aW9uEhcKD3JlZmVyZW5jZV90cmFjaxgEIAEoBSqMAQoJRGlyZWN0aW9uEhkKFURJUkVDVElPTl9VTlNQRUNJRklFRBAAEg0KCVNPVVRIRUFTVBABEgkKBVNPVVRIEAISDQoJU09VVEhXRVNUEAMSCAoEV0VTVBAEEg0KCU5PUlRIV0VTVBAFEgkKBU5PUlRIEAYSDQoJTk9SVEhFQVNUEAcSCAoERUFTVBAIYgZwcm90bzM");
+
+/**
+ * SVG presentation style for diagram elements.
+ * All dimensional values are in model/grid coordinates.
+ *
+ * @generated from message trainiac.view.Style
+ */
+export type Style = Message<"trainiac.view.Style"> & {
+  /**
+   * SVG stroke color (e.g., "black", "grey", "#E41F26", "none").
+   *
+   * @generated from field: string stroke = 1;
+   */
+  stroke: string;
+
+  /**
+   * Stroke width in model/grid units.
+   *
+   * @generated from field: float stroke_width = 2;
+   */
+  strokeWidth: number;
+
+  /**
+   * SVG fill color (e.g., "none", "white").
+   *
+   * @generated from field: string fill = 3;
+   */
+  fill: string;
+
+  /**
+   * Optional opacity in [0, 1].
+   *
+   * @generated from field: optional float opacity = 4;
+   */
+  opacity?: number;
+};
+
+/**
+ * Describes the message trainiac.view.Style.
+ * Use `create(StyleSchema)` to create a new message.
+ */
+export const StyleSchema: GenMessage<Style> = /*@__PURE__*/
+  messageDesc(file_view, 0);
 
 /**
  * @generated from message trainiac.view.Settings
@@ -36,7 +79,7 @@ export type Settings = Message<"trainiac.view.Settings"> & {
  * Use `create(SettingsSchema)` to create a new message.
  */
 export const SettingsSchema: GenMessage<Settings> = /*@__PURE__*/
-  messageDesc(file_view, 0);
+  messageDesc(file_view, 1);
 
 /**
  * @generated from message trainiac.view.CanvasSettings
@@ -87,7 +130,7 @@ export type CanvasSettings = Message<"trainiac.view.CanvasSettings"> & {
   disableGrid: boolean;
 
   /**
-   * Grid X offset, must be bewteen 0 and 1. The default
+   * Grid X offset, must be between 0 and 1. The default
    * value is 0.5.
    *
    * @generated from field: float grid_x_offset = 7;
@@ -103,12 +146,11 @@ export type CanvasSettings = Message<"trainiac.view.CanvasSettings"> & {
   gridYOffset: number;
 
   /**
-   * The class name of the grid component for CSS purposes.
-   * The default value is "default-grid".
+   * SVG style for the background grid lines.
    *
-   * @generated from field: string grid_class_name = 9;
+   * @generated from field: trainiac.view.Style grid_style = 9;
    */
-  gridClassName: string;
+  gridStyle?: Style;
 };
 
 /**
@@ -116,7 +158,7 @@ export type CanvasSettings = Message<"trainiac.view.CanvasSettings"> & {
  * Use `create(CanvasSettingsSchema)` to create a new message.
  */
 export const CanvasSettingsSchema: GenMessage<CanvasSettings> = /*@__PURE__*/
-  messageDesc(file_view, 1);
+  messageDesc(file_view, 2);
 
 /**
  * @generated from message trainiac.view.StationSettings
@@ -136,18 +178,18 @@ export type StationSettings = Message<"trainiac.view.StationSettings"> & {
   concourseTrackConnectorLength: number;
 
   /**
-   * Do not use css for this; we need to convert between coordinate systems.
+   * SVG style for concourse outlines.
    *
-   * @generated from field: float concourse_track_stroke_width = 3;
+   * @generated from field: trainiac.view.Style concourse_style = 3;
    */
-  concourseTrackStrokeWidth: number;
+  concourseStyle?: Style;
 
   /**
-   * default: default-concourse.
+   * SVG style for interlocking outlines.
    *
-   * @generated from field: string concourse_class_name = 4;
+   * @generated from field: trainiac.view.Style interlocking_style = 4;
    */
-  concourseClassName: string;
+  interlockingStyle?: Style;
 
   /**
    * @generated from field: float interlocking_track_radius = 5;
@@ -160,32 +202,18 @@ export type StationSettings = Message<"trainiac.view.StationSettings"> & {
   interlockingTrackConnectorLength: number;
 
   /**
-   * Do not use css for this; we need to convert between coordinate systems.
+   * SVG style for intra-station track lines.
    *
-   * @generated from field: float interlocking_track_stroke_width = 7;
+   * @generated from field: trainiac.view.Style station_line_style = 7;
    */
-  interlockingTrackStrokeWidth: number;
-
-  /**
-   * default: default-interlocking.
-   *
-   * @generated from field: string interlocking_class_name = 8;
-   */
-  interlockingClassName: string;
+  stationLineStyle?: Style;
 
   /**
    * default: 2.
    *
-   * @generated from field: float station_line_curve_radius = 9;
+   * @generated from field: float station_line_curve_radius = 8;
    */
   stationLineCurveRadius: number;
-
-  /**
-   * default: 0.5
-   *
-   * @generated from field: float station_line_stroke_width = 10;
-   */
-  stationLineStrokeWidth: number;
 };
 
 /**
@@ -193,7 +221,7 @@ export type StationSettings = Message<"trainiac.view.StationSettings"> & {
  * Use `create(StationSettingsSchema)` to create a new message.
  */
 export const StationSettingsSchema: GenMessage<StationSettings> = /*@__PURE__*/
-  messageDesc(file_view, 2);
+  messageDesc(file_view, 3);
 
 /**
  * Configuration of a transit diagram.
@@ -217,7 +245,7 @@ export type View = Message<"trainiac.view.View"> & {
  * Use `create(ViewSchema)` to create a new message.
  */
 export const ViewSchema: GenMessage<View> = /*@__PURE__*/
-  messageDesc(file_view, 3);
+  messageDesc(file_view, 4);
 
 /**
  * Configuration of a station.
@@ -233,14 +261,6 @@ export type Station = Message<"trainiac.view.Station"> & {
   name: string;
 
   /**
-   * The class name of the grid component for CSS purposes.
-   * The default value is "default-station".
-   *
-   * @generated from field: string class_name = 2;
-   */
-  className: string;
-
-  /**
    * @generated from field: repeated trainiac.view.Station.Node nodes = 3;
    */
   nodes: Station_Node[];
@@ -251,7 +271,7 @@ export type Station = Message<"trainiac.view.Station"> & {
  * Use `create(StationSchema)` to create a new message.
  */
 export const StationSchema: GenMessage<Station> = /*@__PURE__*/
-  messageDesc(file_view, 4);
+  messageDesc(file_view, 5);
 
 /**
  * @generated from message trainiac.view.Station.Node
@@ -302,7 +322,7 @@ export type Station_Node = Message<"trainiac.view.Station.Node"> & {
  * Use `create(Station_NodeSchema)` to create a new message.
  */
 export const Station_NodeSchema: GenMessage<Station_Node> = /*@__PURE__*/
-  messageDesc(file_view, 4, 0);
+  messageDesc(file_view, 5, 0);
 
 /**
  * @generated from enum trainiac.view.Direction

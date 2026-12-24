@@ -16,26 +16,39 @@ function defaultView() {
         unitLength: 20,
         gridXOffset: 0.5,
         gridYOffset: 0.5,
-        gridClassName: "default-grid",
+        gridStyle: {
+          stroke: "grey",
+          fill: "none",
+        },
       },
       stationSettings: {
         concourseTrackRadius: 0.5,
-        concourseTrackStrokeWidth: 0.25,
         concourseTrackConnectorLength: 0.25,
+        concourseStyle: {
+          stroke: "black",
+          strokeWidth: 0.25,
+          fill: "none",
+        },
         interlockingTrackRadius: 0.25,
-        interlockingTrackStrokeWidth: 0.15,
         interlockingTrackConnectorLength: 0.1,
+        interlockingStyle: {
+          stroke: "black",
+          strokeWidth: 0.15,
+          fill: "none",
+        },
         stationLineCurveRadius: 2,
-        stationLineStrokeWidth: 0.5,
+        stationLineStyle: {
+          stroke: "black",
+          strokeWidth: 0.5,
+          fill: "none",
+        },
       },
     },
   });
 }
 
 function defaultStationView() {
-  return create(viewpb.StationSchema, {
-    className: "default-station",
-  });
+  return create(viewpb.StationSchema, {});
 }
 
 export class Config {
@@ -48,6 +61,7 @@ export class Config {
     this.view = defaultView();
     merge(modelpb.ModelSchema, this.model, model);
     merge(viewpb.ViewSchema, this.view, view);
+
     const stationModelNames: string[] = this.model.stations.map((s) => {
       return s.name;
     });

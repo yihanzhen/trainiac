@@ -133,9 +133,7 @@ export class Station extends React.Component<StationProps> {
           Path.render(
             this.props.transformer,
             path,
-            // TODO: read from model
-            "default-station-line",
-            viewSettings.stationSettings!.stationLineStrokeWidth,
+            viewSettings.stationSettings!.stationLineStyle!,
           ),
         );
       }
@@ -204,7 +202,7 @@ export class Station extends React.Component<StationProps> {
     numTracks: number,
     trackConnectorLength: number,
     trackRadius: number,
-    strokeWidth: number,
+    style: viewpb.Style,
     skipTrack: number,
     refTrack: number,
     nx: number,
@@ -258,9 +256,15 @@ export class Station extends React.Component<StationProps> {
       <>
         <path
           d={pathCmd}
-          className={this.props.config.view.className}
           transform={`rotate(${nd * 45} ${this.props.transformer.tsx(nx)} ${this.props.transformer.tsx(ny)})`}
-          strokeWidth={this.props.transformer.tss(strokeWidth)}
+          stroke={style.stroke || undefined}
+          fill={style.fill || undefined}
+          strokeWidth={
+            style.strokeWidth
+              ? this.props.transformer.tss(style.strokeWidth)
+              : undefined
+          }
+          opacity={style.opacity}
         ></path>
       </>
     );
@@ -276,7 +280,7 @@ export class Station extends React.Component<StationProps> {
       mc.trackCount,
       vs.concourseTrackConnectorLength,
       vs.concourseTrackRadius,
-      vs.concourseTrackStrokeWidth,
+      vs.concourseStyle!,
       skipTrack,
       vn.referenceTrack,
       vn.x,
@@ -295,7 +299,7 @@ export class Station extends React.Component<StationProps> {
       mc.trackCount,
       vs.interlockingTrackConnectorLength,
       vs.interlockingTrackRadius,
-      vs.interlockingTrackStrokeWidth,
+      vs.interlockingStyle!,
       0,
       vn.referenceTrack,
       vn.x,
@@ -315,7 +319,7 @@ export class Station extends React.Component<StationProps> {
       mc.trackCount,
       vs.concourseTrackConnectorLength,
       vs.concourseTrackRadius,
-      vs.concourseTrackStrokeWidth,
+      vs.concourseStyle!,
       skipTrack,
       vn.referenceTrack,
       vn.x,
