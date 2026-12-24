@@ -42,7 +42,7 @@ export class Direction {
     return `(${this.x},${this.y})`;
   }
 
-  equals(other: any): boolean {
+  equals(other: unknown): boolean {
     if (!(other instanceof Direction)) {
       return false;
     }

@@ -12,7 +12,7 @@ export type CoordinateSystem = {
 };
 
 // The coordinate system according to the svg definitions.
-export var screen = {
+export const screen = {
   xOffset: 0,
   yOffset: 0,
   unitLength: 1,
@@ -33,7 +33,7 @@ export class Coordinate {
     return `(${this.x},${this.y})`;
   }
 
-  equals(other: any): boolean {
+  equals(other: unknown): boolean {
     if (!(other instanceof Coordinate)) {
       return false;
     }
@@ -73,13 +73,13 @@ export class Transformer {
 
   // Transforms the x coordinate from fromSys to toSys.
   tsx(x: number) {
-    let xAbs = x * this.fromSys.unitLength + this.fromSys.xOffset;
+    const xAbs = x * this.fromSys.unitLength + this.fromSys.xOffset;
     return (xAbs - this.toSys.xOffset) / this.toSys.unitLength;
   }
 
   // Transforms the y coordinate from fromSys to toSys.
   tsy(y: number) {
-    let yAbs = y * this.fromSys.unitLength + this.fromSys.yOffset;
+    const yAbs = y * this.fromSys.unitLength + this.fromSys.yOffset;
     return (yAbs - this.toSys.yOffset) / this.toSys.unitLength;
   }
 

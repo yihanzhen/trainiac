@@ -18,7 +18,7 @@ interface StationProps {
   transformer: Coordinate.Transformer;
 }
 
-export class Station extends React.Component<StationProps, {}> {
+export class Station extends React.Component<StationProps> {
   private connector: Path.Connector;
 
   constructor(props: StationProps) {
@@ -29,12 +29,8 @@ export class Station extends React.Component<StationProps, {}> {
   }
 
   render() {
-    var nodeNodes = this.renderNodes(
-      this.props.config.name,
-      this.props.config.nodeMap,
-      this.props.config.trackRailwayMap,
-    );
-    var lineNodes = this.renderLines(
+    const nodeNodes = this.renderNodes(this.props.config.nodeMap);
+    const lineNodes = this.renderLines(
       this.props.config.name,
       this.props.config.nodeMap,
       this.props.config.trackRailwayMap,
@@ -49,10 +45,10 @@ export class Station extends React.Component<StationProps, {}> {
     trackRailwayMap: Map<string, StationConfig.TrackRailwayConfig>,
     viewSettings: viewpb.Settings,
   ): React.ReactNode[] {
-    var nodes: React.ReactNode[] = [];
+    const nodes: React.ReactNode[] = [];
     for (const [name, tr] of trackRailwayMap.entries()) {
-      var vectors: Vector.ShapeVector[] = [];
-      var pushEntryFirst: boolean = false;
+      const vectors: Vector.ShapeVector[] = [];
+      let pushEntryFirst: boolean = false;
       for (const [i, conn] of tr.model.connections.entries()) {
         switch (conn.connection.case) {
           case "interConnection":
@@ -63,7 +59,7 @@ export class Station extends React.Component<StationProps, {}> {
                 }
                 pushEntryFirst = true;
                 break;
-              case modelpb.TrackRailway_InterConnection.EXIT:
+              case modelpb.TrackRailway_InterConnection.EXIT: {
                 // TODO: integrate with inter-station lines; for now making
                 // it a dangling start 5 units the opposite direction of the
                 // point.
@@ -78,6 +74,7 @@ export class Station extends React.Component<StationProps, {}> {
                   ),
                 );
                 break;
+              }
               default:
                 throw new ConfigError.UnknownTrackRailwayConnectionTypeError(
                   stationName,
@@ -86,7 +83,7 @@ export class Station extends React.Component<StationProps, {}> {
                 );
             }
             break;
-          case "intraConnection":
+          case "intraConnection": {
             const nodeName: string = conn.connection.value.node;
             const nodeConfig: StationConfig.NodeConfig = nodeMap.get(nodeName)!;
             const nodeModel = nodeConfig.model;
@@ -117,6 +114,7 @@ export class Station extends React.Component<StationProps, {}> {
               new Vector.ShapeVector(currVector, new Shape.Circle(radius)),
             );
             break;
+          }
           default:
             throw new ConfigError.UnknownTrackRailwayConnectionTypeError(
               stationName,
@@ -145,13 +143,9 @@ export class Station extends React.Component<StationProps, {}> {
     return nodes;
   }
 
-  renderNodes(
-    stationName: string,
-    nodeMap: Map<string, StationConfig.NodeConfig>,
-    trackRailwayMap: Map<string, StationConfig.TrackRailwayConfig>,
-  ): React.ReactNode[] {
-    var nodes: React.ReactNode[] = [];
-    for (const [name, nodeConfig] of nodeMap.entries()) {
+  renderNodes(nodeMap: Map<string, StationConfig.NodeConfig>): React.ReactNode[] {
+    const nodes: React.ReactNode[] = [];
+    for (const nodeConfig of nodeMap.values()) {
       const mn = nodeConfig.model;
       const vn = nodeConfig.view;
       switch (mn.node.case) {
@@ -165,8 +159,8 @@ export class Station extends React.Component<StationProps, {}> {
             ),
           );
           break;
-        case "multiConcourse":
-          var skipTrack = 0;
+        case "multiConcourse": {
+          let skipTrack = 0;
           for (const c of mn.node.value.concourses) {
             nodes.push(
               this.renderConcourse(
@@ -179,6 +173,7 @@ export class Station extends React.Component<StationProps, {}> {
             skipTrack += c.trackCount;
           }
           break;
+        }
         case "interlocking":
           nodes.push(
             this.renderInterlocking(
@@ -223,12 +218,12 @@ export class Station extends React.Component<StationProps, {}> {
     const dy = tr - hl;
 
     // TODO: move this to math/.
-    var pathCmd = "";
+    let pathCmd = "";
     // Right half.
-    var cx = nx;
-    var cy0 = ny - (refTrack - skipTrack) * 2 * tr;
-    var cy = cy0;
-    for (var i = 0; i < numTracks; i++) {
+    const cx = nx;
+    const cy0 = ny - (refTrack - skipTrack) * 2 * tr;
+    let cy = cy0;
+    for (let i = 0; i < numTracks; i++) {
       const ti = i + skipTrack;
       cy = ny - (refTrack - ti) * 2 * tr;
       if (i == 0) {
@@ -247,7 +242,7 @@ export class Station extends React.Component<StationProps, {}> {
       cy = cy0;
       pathCmd += ` L ${this.props.transformer.tsx(cx - dx)} ${this.props.transformer.tsy(cy - dy)}`;
     } else {
-      for (var i = numTracks - 1; i >= 0; i--) {
+      for (let i = numTracks - 1; i >= 0; i--) {
         const ti = i + skipTrack;
         cy = ny - (refTrack - ti) * 2 * tr;
         if (i != numTracks - 1) {
@@ -352,7 +347,7 @@ export class Station extends React.Component<StationProps, {}> {
     vs: viewpb.StationSettings,
     index: number,
   ): Vector.Vector {
-    var nodeVector: Vector.Vector = new Vector.Vector(
+    let nodeVector: Vector.Vector = new Vector.Vector(
       nodeView.x,
       nodeView.y,
       Direction.fromViewPbDirection(nodeView.direction),

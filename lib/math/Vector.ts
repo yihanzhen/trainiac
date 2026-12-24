@@ -37,7 +37,7 @@ export class Vector extends Coordinate {
     return `{${super.toString()}->${this.d.toString()}}`;
   }
 
-  equals(other: any): boolean {
+  equals(other: unknown): boolean {
     if (!(other instanceof Vector)) {
       return false;
     }

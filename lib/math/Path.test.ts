@@ -27,7 +27,7 @@ describe("connector", () => {
       new Shape.Circle(1),
     );
     const path = new Path.Connector(5).connect(vf, vt);
-    // @ts-ignore: added by the plugin
+    // @ts-expect-error: added by the plugin
     Chai.expect(path).to.almost.eql({
       origin: new Coordinate.Coordinate(1, 0),
       nexts: [
@@ -67,7 +67,7 @@ describe("connector", () => {
       new Shape.Circle(1),
     );
     const path = new Path.Connector(5).connect(vf, vt);
-    // @ts-ignore: added by the plugin
+    // @ts-expect-error: added by the plugin
     Chai.expect(path).to.almost.eql({
       origin: new Coordinate.Coordinate(1, 0),
       nexts: [
@@ -94,7 +94,7 @@ describe("connector", () => {
       new Shape.Circle(1),
     );
     const path = new Path.Connector(5).connect(vf, vt);
-    // @ts-ignore: added by the plugin
+    // @ts-expect-error: added by the plugin
     Chai.expect(path).to.almost.deep.eql({
       origin: new Coordinate.Coordinate(1, 0),
       nexts: [

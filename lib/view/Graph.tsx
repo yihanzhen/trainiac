@@ -10,7 +10,7 @@ interface GraphProps {
   view: string;
 }
 
-export class Graph extends Component<GraphProps, {}> {
+export class Graph extends Component<GraphProps> {
   private config: Config;
 
   constructor(props: GraphProps) {
@@ -19,8 +19,8 @@ export class Graph extends Component<GraphProps, {}> {
   }
 
   render() {
-    let cs = this.config.view.settings!.canvasSettings!;
-    let u = cs.unitLength;
+    const cs = this.config.view.settings!.canvasSettings!;
+    const u = cs.unitLength;
     return (
       <>
         <svg
