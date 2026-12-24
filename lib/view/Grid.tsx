@@ -7,13 +7,13 @@ interface GridProps {
   canvasSettings: CanvasSettings;
 }
 
-export class Grid extends Component<GridProps, {}> {
+export class Grid extends Component<GridProps> {
   constructor(props: GridProps) {
     super(props);
   }
 
   render() {
-    let cs = this.props.canvasSettings;
+    const cs = this.props.canvasSettings;
     if (cs.disableGrid) {
       return <></>;
     }
@@ -23,14 +23,14 @@ export class Grid extends Component<GridProps, {}> {
     if (cs.gridYOffset < 0 || cs.gridYOffset >= 1) {
       throw new Error("grid_y_offset must be in the range of [0, 1)");
     }
-    let u = cs.unitLength;
-    let inhSys: Coordinate.CoordinateSystem = {
+    const u = cs.unitLength;
+    const inhSys: Coordinate.CoordinateSystem = {
       xOffset: cs.xOffset * u,
       yOffset: cs.yOffset * u,
       unitLength: u,
     };
-    let topLeftScr: Coordinate.Coordinate = new Coordinate.Coordinate(0, 0);
-    let bottomRightScr: Coordinate.Coordinate = new Coordinate.Coordinate(
+    const topLeftScr: Coordinate.Coordinate = new Coordinate.Coordinate(0, 0);
+    const bottomRightScr: Coordinate.Coordinate = new Coordinate.Coordinate(
       cs.width * u,
       cs.height * u,
     );
@@ -38,23 +38,23 @@ export class Grid extends Component<GridProps, {}> {
       inhSys,
       Coordinate.screen,
     );
-    let topLeftInh = transformer.transform(topLeftScr);
-    let bottomRightInh = transformer.transform(bottomRightScr);
-    let topLeftInhFloorOffset = {
+    const topLeftInh = transformer.transform(topLeftScr);
+    const bottomRightInh = transformer.transform(bottomRightScr);
+    const topLeftInhFloorOffset = {
       x: Math.floor(topLeftInh.x) - 1 + cs.gridXOffset,
       y: Math.floor(topLeftInh.y) - 1 + cs.gridYOffset,
     };
-    let bottomRightInhFloorOffset = {
+    const bottomRightInhFloorOffset = {
       x: Math.ceil(bottomRightInh.x) + cs.gridXOffset,
       y: Math.ceil(bottomRightInh.y) + cs.gridYOffset,
     };
-    let xsInh = Array.from(
+    const xsInh = Array.from(
       { length: bottomRightInhFloorOffset.x - topLeftInhFloorOffset.x + 1 },
       (_, i) => {
         return topLeftInhFloorOffset.x + i + 1;
       },
     );
-    let ysInh = Array.from(
+    const ysInh = Array.from(
       { length: bottomRightInhFloorOffset.y - topLeftInhFloorOffset.y + 1 },
       (_, i) => {
         return topLeftInhFloorOffset.y + i + 1;
@@ -64,7 +64,7 @@ export class Grid extends Component<GridProps, {}> {
     return (
       <>
         {xsInh.map((xInh, _i, _a) => {
-          let xScr = transformer.tsx(xInh);
+          const xScr = transformer.tsx(xInh);
           return (
             <line
               x1={xScr}
@@ -76,7 +76,7 @@ export class Grid extends Component<GridProps, {}> {
           );
         })}
         {ysInh.map((yInh, _i, _a) => {
-          let yScr = transformer.tsy(yInh);
+          const yScr = transformer.tsy(yInh);
           return (
             <line
               y1={yScr}

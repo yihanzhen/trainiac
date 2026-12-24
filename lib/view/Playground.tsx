@@ -8,7 +8,7 @@ type PlaygroundCardProps = {
   children: React.ReactNode;
 };
 
-export class PlaygroundCard extends React.Component<PlaygroundCardProps, {}> {
+export class PlaygroundCard extends React.Component<PlaygroundCardProps> {
   constructor(props: PlaygroundCardProps) {
     super(props);
   }

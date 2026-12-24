@@ -28,7 +28,7 @@ export function render(
   className: string,
   strokeWidth: number,
 ): React.ReactNode {
-  var pathCmd: string = `M ${tr.tsx(path.origin.x)} ${tr.tsy(path.origin.y)}`;
+  let pathCmd: string = `M ${tr.tsx(path.origin.x)} ${tr.tsy(path.origin.y)}`;
   for (const next of path.nexts) {
     if (next.edge.radius == 0) {
       pathCmd += ` L ${tr.tsx(next.node.x)} ${tr.tsy(next.node.y)}`;
@@ -77,7 +77,7 @@ export class Connector {
         ],
       };
     }
-    var vm: Vector.Vector;
+    let vm: Vector.Vector;
     if (cp > 0) {
       vm = new Vector.Vector(
         (vf.x + vt.x) / 2,
@@ -91,7 +91,7 @@ export class Connector {
         Direction.fromViewPbDirection(Direction.counterClockwise(vf.d)),
       );
     }
-    var vms: Vector.ShapeVector = new Vector.ShapeVector(vm, new Shape.Point());
+    const vms: Vector.ShapeVector = new Vector.ShapeVector(vm, new Shape.Point());
     const fmp = this.connectIntersect(vf, vms);
     const mtp = this.connectIntersect(vms, vt);
     return {

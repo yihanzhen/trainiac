@@ -48,19 +48,19 @@ export class Config {
     this.view = defaultView();
     merge(modelpb.ModelSchema, this.model, model);
     merge(viewpb.ViewSchema, this.view, view);
-    let stationModelNames: string[] = this.model.stations.map((s) => {
+    const stationModelNames: string[] = this.model.stations.map((s) => {
       return s.name;
     });
 
-    let stationViewNames: string[] = this.view.stations.map((s) => {
+    const stationViewNames: string[] = this.view.stations.map((s) => {
       return s.name;
     });
 
-    let noViewStations = stationModelNames.filter(
+    const noViewStations = stationModelNames.filter(
       (item) => !stationViewNames.includes(item),
     );
 
-    let noModelStations = stationViewNames.filter(
+    const noModelStations = stationViewNames.filter(
       (item) => !stationModelNames.includes(item),
     );
     if (noViewStations.length != 0) {
@@ -74,7 +74,7 @@ export class Config {
       stations.set(s.name, [s, create(viewpb.StationSchema)]);
     }
     for (const s of view.stations) {
-      var merged = defaultStationView();
+      const merged = defaultStationView();
       merge(viewpb.StationSchema, merged, s);
       stations.get(s.name)![1] = merged;
     }
