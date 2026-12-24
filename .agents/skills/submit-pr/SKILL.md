@@ -19,13 +19,15 @@ Follow this workflow to prepare, verify, and open a pull request on GitHub.
 
 ## 2. Run Pre-Submission Checks
 
-Follow the [presubmit](../presubmit/SKILL.md) skill and resolve any failures before committing or pushing. Keep the verification summary to include in the PR description.
+Follow the [presubmit](../presubmit/SKILL.md) skill and resolve any failures before committing or pushing:
+- For visual/UI/rendering/fixture changes (or when requested), confirm that the human author has reviewed `http://localhost:5173/playground` and approved the visual output, and that a screenshot of `/playground` has been captured.
+- Keep the verification summary (and screenshot path) to include in the PR.
 
 ## 3. Commit Changes
 
 If there are uncommitted changes intended for the PR:
 
-1. Stage only the intended files (avoid `git add -A` when untracked files may be unrelated).
+1. Stage only the intended files (avoid `git add -A` when untracked files may be unrelated, and do not commit temporary screenshots into the git tree).
 2. Write a concise, imperative commit message explaining what changed and why.
 
 ## 4. Prepare PR Title and Description
@@ -38,11 +40,14 @@ If there are uncommitted changes intended for the PR:
   - <Concise bullets describing what changed and why>
 
   ## Verification
-  - <Commands run and their results, e.g., `npx vitest run`, `npm run build`>
-  - <Visual/manual checks performed, if applicable>
+  - <Commands run and their results, e.g., `npx vitest run`, `npm run build`, `npm run lint`>
+  - Human visual verification on `/playground`: <confirmed / N/A>
+
+  ## Visual Verification
+  <!-- Attach the captured /playground webpage screenshot when applicable -->
   ```
 
-## 5. Push and Create the Pull Request
+## 5. Push, Open PR, and Attach Screenshot
 
 1. Push the branch to `origin` as its own command:
    ```bash
@@ -53,4 +58,7 @@ If there are uncommitted changes intended for the PR:
    gh pr create --base main --head <branch-name> --title "<title>" --body "<body>"
    ```
    - If a PR already exists for the current branch, report its URL and update it only if asked.
-3. Return the PR URL along with a short summary of the changes and verification checks run.
+3. **Attach the `/playground` screenshot to the PR** (whenever a visual verification screenshot was captured):
+   - Stage the screenshot in `<Artifact Directory Path>/browser_sandbox/uploads/<filename>` and use the browser subagent on the PR's GitHub page to upload it into the PR description (or a verification comment) via GitHub's file attachment input, so GitHub hosts the image without adding binary files to git.
+   - If automated upload on GitHub is blocked or requires login, report the PR URL and provide the saved local screenshot path so the author can drag-and-drop it into the PR directly.
+4. Return the PR URL along with a short summary of the changes and verification checks run.
